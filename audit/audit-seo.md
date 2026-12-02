@@ -20,12 +20,12 @@ Requêtes choisies d'après le message de Madame Roussel (public local à Blois 
 
 | Page | SEO (Avant) | Accessibilité (Avant) | Performances (Avant) | SEO (Après) | Accessibilité (Après) | Performances (Après) |
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|
-| `/` (`index.html`) | 61 | 91 | 74 | — | — | — |
-| `/bouquets` (`bouquets.html`) | 66 | 98 | 78 | — | — | — |
-| `/livraison` (`livraison.html`) | 66 | 98 | 100 | — | — | — |
-| `/ateliers` (`ateliers.html`) | 66 | 100 | 100 | — | — | — |
-| `/contact` (`contact.html`) | 66 | 100 | 100 | — | — | — |
-| `/mentions-legales` (`mentions-legales.html`) | 66 | 100 | 100 | — | — | — |
+| `/` (`index.html`) | 61 | 91 | 74 | **100** | **100** | **99** |
+| `/bouquets` (`bouquets.html`) | 66 | 98 | 78 | **100** | **100** | **96** |
+| `/livraison` (`livraison.html`) | 66 | 98 | 100 | **100** | **100** | **100** |
+| `/ateliers` (`ateliers.html`) | 66 | 100 | 100 | **100** | **100** | **100** |
+| `/contact` (`contact.html`) | 66 | 100 | 100 | **100** | **100** | **100** |
+| `/mentions-legales` (`mentions-legales.html`) | 66 | 100 | 100 | **100** | **100** | **100** |
 
 ---
 
@@ -64,4 +64,19 @@ Requêtes choisies d'après le message de Madame Roussel (public local à Blois 
 
 ## 4. Corrections apportées
 
-> À compléter au fil des commits (étape 5–6).
+| Constat | Correction effectuée |
+|:--|:--|
+| **P1-1 (`robots.txt`)** | Suppression de `Disallow: /` et ajout de `Sitemap: https://fleurs-roussel.fr/sitemap.xml` dans [robots.txt](file:///c:/Users/yanis.dahmane/Documents/dev/code/site-roussel/robots.txt). |
+| **P1-2 (`meta robots`)** | Suppression de `<meta name="robots" content="noindex, nofollow">` dans [index.html](file:///c:/Users/yanis.dahmane/Documents/dev/code/site-roussel/index.html). |
+| **P1-3 (`canonical`)** | Remplacement de `preprod.fleurs-roussel.fr` par `https://fleurs-roussel.fr/` dans `index.html` et ajout de `<link rel="canonical">` sur les 5 autres pages (URLs sans `.html`). |
+| **P1-4 (Catalogue JS)** | Pré-rendu des 12 bouquets (noms, prix, descriptions, images, `alt`, liens) directement dans [bouquets.html](file:///c:/Users/yanis.dahmane/Documents/dev/code/site-roussel/bouquets.html) pour que le contenu soit lisible sans JavaScript et sans décalage de mise en page (CLS). |
+| **P1-5 (`sitemap.xml`)** | Création de [sitemap.xml](file:///c:/Users/yanis.dahmane/Documents/dev/code/site-roussel/sitemap.xml) listant les 6 URLs du site. |
+| **P2-1 (`<title>`)** | Rédaction d'un `<title>` unique (≤ 60 caractères, requête cible en début) sur chacune des 6 pages. |
+| **P2-2 (`meta description`)** | Rédaction d'une `<meta name="description">` unique (123 à 144 caractères) sur chacune des 6 pages. |
+| **P2-3 (Titres `h1`–`h6`)** | Logo du `<header>` passé de `<h1>` à `<p>` sur les 6 pages ; un seul `<h1>` conservé par page ; niveaux corrigés (`h2` pour `Les bouquets de la semaine` sur `index.html`, `h2` sur `bouquets.html` / `js/catalogue.js` et sur `livraison.html`). |
+| **P2-4 (Téléphone)** | Numéro corrigé en `02 54 00 00 00` (`tel:+33254000000`) sur [contact.html](file:///c:/Users/yanis.dahmane/Documents/dev/code/site-roussel/contact.html#L80) pour correspondre au footer et au JSON-LD. |
+| **P2-5 (`data/bouquets.json`)** | Rédaction et vérification des `description` et `alt` des 12 bouquets ; suppression de la donnée privée (*Mme Pottier*) et de la promo expirée (*mai 2026*), documentées dans [prompts/descriptions.md](file:///c:/Users/yanis.dahmane/Documents/dev/code/site-roussel/prompts/descriptions.md). |
+| **P2-6 (Liens flous)** | Remplacement de *« en savoir plus »* et *« cliquez ici »* par des intitulés explicites dans `index.html` et `livraison.html`. |
+| **P3-1 (`accueil.jpg`)** | Image redimensionnée en `1200×1200` (passée de 3,86 Mo à 66,4 Ko), avec `alt`, `width="1200"` et `height="1200"` ajoutés dans `index.html`. |
+| **P3-2 (Open Graph)** | Ajout des 5 balises `og:type`, `og:title`, `og:description`, `og:image` et `og:url` sur les 6 pages. |
+| **P3-3 (JSON-LD `Florist`)** | Ajout du bloc JSON-LD `@type: "Florist"` dans `index.html` et `contact.html`, validé sans erreur dans le test des résultats enrichis de Google. |
