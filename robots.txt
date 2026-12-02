@@ -1,3 +1,4 @@
-# Préproduction : ne pas indexer
 User-agent: *
-Disallow: /
+Disallow:
+
+Sitemap: https://fleurs-roussel.fr/sitemap.xml
