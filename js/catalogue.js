@@ -15,7 +15,7 @@ function carte(bouquet) {
     <li class="overflow-hidden rounded-2xl bg-creme shadow-sm">
       <img src="${bouquet.image}" alt="${bouquet.alt}" class="aspect-4/3 w-full object-cover" width="480" height="360">
       <div class="p-6">
-        <h3 class="font-titre text-xl font-bold">${bouquet.nom}</h3>
+        <h2 class="font-titre text-xl font-bold">${bouquet.nom}</h2>
         <p class="mt-2 text-sm text-encre/80">${bouquet.description}</p>
         <div class="mt-6 flex items-center justify-between">
           <p class="text-lg font-semibold text-bordeaux">${formaterPrix(bouquet.prix)}</p>
