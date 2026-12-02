@@ -28,7 +28,6 @@ Requêtes choisies d'après le message de Madame Roussel (public local à Blois 
 | `/mentions-legales` (`mentions-legales.html`) | 66 | 100 | 100 | **100** | **100** | **100** |
 
 ---
-
 ## 3. Constats, preuves et priorités
 
 ### Priorité 1 — Blocages d'exploration et d'indexation
